@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+node_modules/
+.env
+.system_generated/
+server.ps1

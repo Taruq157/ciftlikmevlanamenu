@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Çiftlik Mevlana | Pide ve Lahmacun Salonu Elektronik QR Menü</title>
+  <meta name="description" content="Çiftlik Mevlana Pide ve Lahmacun Salonu güncel elektronik QR menüsü. Taş fırın Konya pideleri, çıtır lahmacun ve tatlı çeşitleri.">
+  <meta name="theme-color" content="#00873d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- App Wrapper -->
+  <div id="app" class="app-container">
+    
+    <!-- Hero Header -->
+    <header class="hero-header">
+      <div class="hero-glow-effect"></div>
+      
+      <!-- Top Actions Bar -->
+      <div class="header-top-bar">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span>Açık • Taş Fırın Yanıyor</span>
+        </div>
+        <div class="top-quick-actions">
+          <button id="btn-open-wifi" class="icon-btn-glass" title="Wi-Fi Bilgisi">
+            <i class="fa-solid fa-wifi"></i>
+          </button>
+          <button id="btn-open-info" class="icon-btn-glass" title="Restoran Bilgileri">
+            <i class="fa-solid fa-circle-info"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Store Signboard Style Presentation (Dükkan Tabelası Uyumu) -->
+      <div class="storefront-sign-box">
+        <div class="sign-logo-wrap">
+          <img src="assets/images/logo.jpg" alt="Çiftlik Mevlana Logo" id="brand-logo-img">
+        </div>
+        <div class="sign-text-wrap">
+          <h1 class="sign-title">ÇİFTLİK MEVLANA</h1>
+          <span class="sign-subtitle">PİDE VE LAHMACUN</span>
+        </div>
+      </div>
+
+      <!-- Action Chips -->
+      <div class="hero-action-chips">
+        <a href="tel:+905378118258" class="chip-item">
+          <i class="fa-solid fa-phone"></i>
+          <span>Paket Sipariş: 0537 811 82 58</span>
+        </a>
+        <button id="btn-wifi-chip" class="chip-item">
+          <i class="fa-solid fa-wifi"></i>
+          <span>Wi-Fi: mevlana42</span>
+        </button>
+        <button id="btn-hours-chip" class="chip-item">
+          <i class="fa-regular fa-clock"></i>
+          <span>10:00 - 20:00</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sticky Navigation & Search Section -->
+    <div class="sticky-nav-wrapper" id="sticky-nav">
+      <!-- Search Input -->
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="menu-search-input" placeholder="Pide, lahmacun veya tatlı ara..." autocomplete="off">
+        <button id="btn-clear-search" class="clear-search-btn" style="display: none;">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Categories Pills Bar -->
+      <div class="categories-scroll" id="categories-bar">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+
+    <!-- Active Filter Info (When Searching) -->
+    <div id="search-results-info" class="search-results-info" style="display: none;">
+      <span id="search-results-text">Arama sonuçları</span>
+      <button id="btn-reset-filter" class="btn-reset-filter">Filtreyi Temizle</button>
+    </div>
+
+    <!-- Main Menu Items List -->
+    <main class="menu-content-section" id="menu-content">
+      <!-- Dynamic Category Sections and Menu Cards generated here -->
+      <div class="menu-loading">
+        <div class="spinner"></div>
+        <p>Lezzetler yükleniyor...</p>
+      </div>
+    </main>
+
+    <!-- Footer Information -->
+    <footer class="restaurant-footer">
+      <div class="footer-emblem">
+        <i class="fa-solid fa-fire-burner"></i>
+        <span>Geleneksel Odun Ateşinde Taş Fırın</span>
+      </div>
+      <p class="footer-title">ÇİFTLİK MEVLANA</p>
+      <p class="footer-desc">Pide ve Lahmacun Salonu • Afiyet Olsun</p>
+      <div class="footer-contact-actions">
+        <a href="tel:+905378118258" class="btn-footer-action">
+          <i class="fa-solid fa-phone"></i> 0537 811 82 58
+        </a>
+        <button id="btn-footer-share" class="btn-footer-action">
+          <i class="fa-solid fa-share-nodes"></i> Menüyü Paylaş
+        </button>
+      </div>
+      <p class="copyright">© 2026 Çiftlik Mevlana Pide & Lahmacun Salonu.</p>
+    </footer>
+
+  </div> <!-- End App Container -->
+
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Modal 1: Product Detail Modal (Detay İnceleme) -->
+  <div id="product-modal" class="custom-modal-overlay">
+    <div class="custom-modal-sheet" id="product-modal-card">
+      <button class="modal-close-btn" id="btn-close-product-modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-image-wrapper">
+        <img id="modal-item-image" src="" alt="">
+        <div class="modal-badge-overlay" id="modal-item-badge"></div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-title-row">
+          <h3 id="modal-item-name" class="modal-item-name"></h3>
+          <span id="modal-item-price" class="modal-item-price"></span>
+        </div>
+        <p id="modal-item-desc" class="modal-item-desc"></p>
+
+        <!-- Portion Selector for Pideler -->
+        <div id="modal-portion-section" class="modal-portion-section" style="display: none;">
+          <label class="portion-label">Porsiyon Fiyatları:</label>
+          <div class="portion-options-grid" id="modal-portion-options">
+            <!-- Portions injected by JS -->
+          </div>
+        </div>
+
+        <button class="btn-modal-close-action" id="btn-modal-close-bottom">
+          Tamam
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Wi-Fi Modal -->
+  <div id="wifi-modal" class="custom-modal-overlay">
+    <div class="info-dialog-card">
+      <button class="modal-close-btn" id="btn-close-wifi-modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="info-icon-badge">
+        <i class="fa-solid fa-wifi"></i>
+      </div>
+      <h3>Ücretsiz Wi-Fi Ağı</h3>
+      <p class="text-muted">Misafirlerimiz için yüksek hızlı internet</p>
+      
+      <div class="wifi-details-box">
+        <div class="wifi-field">
+          <span class="field-label">Ağ Adı (SSID):</span>
+          <strong class="field-value" id="wifi-ssid-val">Ciftlik_Mevlana_Misafir</strong>
+        </div>
+        <div class="wifi-field">
+          <span class="field-label">Şifre:</span>
+          <strong class="field-value text-green" id="wifi-pass-val">mevlana42</strong>
+        </div>
+      </div>
+
+      <button id="btn-copy-wifi" class="btn-green-action">
+        <i class="fa-regular fa-copy"></i> Şifreyi Kopyala
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal 3: Restoran Bilgisi & İletişim Modal -->
+  <div id="info-modal" class="custom-modal-overlay">
+    <div class="info-dialog-card">
+      <button class="modal-close-btn" id="btn-close-info-modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="info-icon-badge">
+        <i class="fa-solid fa-utensils"></i>
+      </div>
+      <h3>Çiftlik Mevlana</h3>
+      <p class="text-muted">Pide ve Lahmacun Salonu</p>
+
+      <div class="info-items-list">
+        <div class="info-item">
+          <i class="fa-regular fa-clock"></i>
+          <div>
+            <strong>Çalışma Saatleri</strong>
+            <p>Hergün: 10:00 - 20:00</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <i class="fa-solid fa-phone"></i>
+          <div>
+            <strong>Paket Sipariş & Telefon</strong>
+            <p><a href="tel:+905378118258" class="link-green">0537 811 82 58</a></p>
+          </div>
+        </div>
+        <div class="info-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <div>
+            <strong>Adres</strong>
+            <p>Çiftlik, İhsaniye Adnan Menderes Cd. No:75/A, 41650 Gölcük/Kocaeli</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2" style="margin-top: 1rem;">
+        <a href="tel:+905378118258" class="btn-green-action" style="flex: 1;">
+          <i class="fa-solid fa-phone"></i> Telefon Et
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Çiftlik+İhsaniye+Adnan+Menderes+Cd+No+75A+Gölcük+Kocaeli" target="_blank" class="btn-green-action" style="flex: 1; background: rgba(255,255,255,0.1); border: 1px solid var(--border-green);">
+          <i class="fa-solid fa-map-location-dot"></i> Yol Tarifi
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="menu-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
