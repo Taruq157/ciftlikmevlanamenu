@@ -588,8 +588,62 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  btnShowWaiter.addEventListener("click", () => {
-    alert("Sipariş listeniz hazır!\n\nGarsonumuz masanıza geldiğinde bu ekranı göstererek siparişinizi saniyeler içinde verebilirsiniz.\n\nAfiyet olsun!");
+  // Receipt Modal Elements
+  const receiptModal = document.getElementById("receipt-modal");
+  const btnCloseReceiptModal = document.getElementById("btn-close-receipt-modal");
+  const btnDoneReceipt = document.getElementById("btn-done-receipt");
+  const receiptLiveTime = document.getElementById("receipt-live-time");
+  const receiptItemsList = document.getElementById("receipt-items-list");
+  const receiptTotalItemsCount = document.getElementById("receipt-total-items-count");
+  const receiptGrandTotalVal = document.getElementById("receipt-grand-total-val");
+
+  // ==================== 4.1 MODERN ADİSYON KAĞIDI FONKSİYONLARI ====================
+  function openReceiptModal() {
+    if (state.cart.length === 0) {
+      showToast("Sipariş listeniz boş. Lütfen önce menüden ürün ekleyin.");
+      return;
+    }
+
+    // Live Date & Time formatting
+    const now = new Date();
+    const day = String(now.getDate()).padStart(2, '0');
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const year = now.getFullYear();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    receiptLiveTime.innerText = `${day}.${month}.${year} • ${hours}:${minutes}`;
+
+    // Render Items
+    receiptItemsList.innerHTML = state.cart.map(item => `
+      <div class="receipt-item-row">
+        <div class="receipt-item-details">
+          <strong>${item.name}</strong>
+          <span>${item.portionName}</span>
+        </div>
+        <div class="receipt-item-qty">${item.quantity}x</div>
+        <div class="receipt-item-price">${item.price * item.quantity} ₺</div>
+      </div>
+    `).join("");
+
+    const totalCount = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+    const totalPrice = state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+    receiptTotalItemsCount.innerText = `${state.cart.length} Kalem (${totalCount} Adet)`;
+    receiptGrandTotalVal.innerText = `${totalPrice} ₺`;
+
+    // Close cart drawer if open and open receipt modal
+    cartDrawer.classList.remove("active");
+    receiptModal.classList.add("active", "center-align");
+  }
+
+  btnShowWaiter.addEventListener("click", openReceiptModal);
+
+  btnCloseReceiptModal.addEventListener("click", () => {
+    receiptModal.classList.remove("active", "center-align");
+  });
+
+  btnDoneReceipt.addEventListener("click", () => {
+    receiptModal.classList.remove("active", "center-align");
   });
 
   // ==================== 5. SEARCH LOGIC ====================
@@ -665,7 +719,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Close modals when clicking overlay
-  [productModal, cartDrawer, wifiModal, infoModal].forEach(modal => {
+  [productModal, cartDrawer, wifiModal, infoModal, receiptModal].forEach(modal => {
+    if (!modal) return;
     modal.addEventListener("click", (e) => {
       if (e.target === modal) {
         modal.classList.remove("active", "center-align");

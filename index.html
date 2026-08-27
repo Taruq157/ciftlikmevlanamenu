@@ -239,14 +239,102 @@
             <i class="fa-solid fa-trash-can"></i> Temizle
           </button>
           <button id="btn-show-waiter" class="btn-primary-cart">
-            <i class="fa-solid fa-bell-concierge"></i> Garsona Göster
+            <i class="fa-solid fa-receipt"></i> Garsona Göster (Adisyon)
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal 2: Wi-Fi Modal -->
+  <!-- Modal 3: Modern Adisyon Kağıdı (Garson Fişi) -->
+  <div id="receipt-modal" class="custom-modal-overlay">
+    <div class="receipt-modal-container">
+      <button class="modal-close-btn receipt-close-btn" id="btn-close-receipt-modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      
+      <div class="receipt-paper" id="receipt-paper-content">
+        <!-- Zigzag Top Edge -->
+        <div class="receipt-zigzag-top"></div>
+        
+        <!-- Header -->
+        <div class="receipt-header">
+          <div class="receipt-brand-logo">
+            <img src="assets/images/logo.jpg" alt="Logo">
+          </div>
+          <h2 class="receipt-restaurant-name">ÇİFTLİK MEVLANA</h2>
+          <p class="receipt-subtitle">PİDE VE LAHMACUN SALONU</p>
+          <div class="receipt-badge-title">MASA SİPARİŞ ADİSYONU</div>
+          
+          <div class="receipt-meta-info">
+            <div class="receipt-meta-row">
+              <span>Tarih & Saat:</span>
+              <strong id="receipt-live-time">27.08.2026 • 15:10</strong>
+            </div>
+            <div class="receipt-meta-row">
+              <span>Servis:</span>
+              <strong>Masa Siparişi</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="receipt-divider"></div>
+
+        <!-- Table Columns Header -->
+        <div class="receipt-table-head">
+          <span class="col-item">LEZZET / ÜRÜN</span>
+          <span class="col-qty">ADET</span>
+          <span class="col-price">TUTAR</span>
+        </div>
+
+        <div class="receipt-divider-dotted"></div>
+
+        <!-- Items Body -->
+        <div class="receipt-items-list" id="receipt-items-list">
+          <!-- Injected dynamically by JS -->
+        </div>
+
+        <div class="receipt-divider-dotted"></div>
+
+        <!-- Totals & Summary -->
+        <div class="receipt-totals-area">
+          <div class="receipt-total-row">
+            <span>Toplam Kalem / Adet:</span>
+            <strong id="receipt-total-items-count">0 Adet</strong>
+          </div>
+          <div class="receipt-grand-total-row">
+            <span>GENEL TOPLAM</span>
+            <span class="receipt-grand-total-val" id="receipt-grand-total-val">0 ₺</span>
+          </div>
+        </div>
+
+        <div class="receipt-divider"></div>
+
+        <!-- Receipt Footer Note -->
+        <div class="receipt-footer-notes">
+          <p class="receipt-prompt-text">
+            <i class="fa-solid fa-mobile-screen"></i> Bu ekranı garsonunuza gösteriniz.
+          </p>
+          <p class="receipt-blessing">Afiyet Olsun • Konya Lezzeti</p>
+          <div class="receipt-barcode">
+            <div class="barcode-lines"></div>
+            <span>#CM-MASA-SIPARIS</span>
+          </div>
+        </div>
+
+        <!-- Zigzag Bottom Edge -->
+        <div class="receipt-zigzag-bottom"></div>
+      </div>
+
+      <div class="receipt-modal-actions">
+        <button class="btn-green-action" id="btn-done-receipt">
+          <i class="fa-solid fa-check"></i> Tamam / Kapat
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Wi-Fi Modal -->
   <div id="wifi-modal" class="custom-modal-overlay">
     <div class="info-dialog-card">
       <button class="modal-close-btn" id="btn-close-wifi-modal">
