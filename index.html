@@ -123,6 +123,26 @@
       <p class="copyright">© 2026 Çiftlik Mevlana Pide & Lahmacun Salonu.</p>
     </footer>
 
+    <!-- Floating Sticky Order List Bar (Garson Sipariş Özeti) -->
+    <div id="floating-cart-bar" class="floating-cart-bar" style="display: none;">
+      <div class="cart-bar-content" id="cart-bar-trigger">
+        <div class="cart-info">
+          <div class="cart-badge-count" id="cart-total-qty">0</div>
+          <div class="cart-details">
+            <span class="cart-title">Sipariş Listem</span>
+            <span class="cart-sub" id="cart-items-summary">0 Çeşit ürün seçildi</span>
+          </div>
+        </div>
+        <div class="cart-price-action">
+          <span class="cart-total-price" id="cart-total-price">0 ₺</span>
+          <button class="btn-view-order" aria-label="Sipariş Listesini Aç">
+            <span>Listeyi Gör</span>
+            <i class="fa-solid fa-chevron-up"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
   </div> <!-- End App Container -->
 
 
@@ -147,15 +167,62 @@
 
         <!-- Portion Selector for Pideler -->
         <div id="modal-portion-section" class="modal-portion-section" style="display: none;">
-          <label class="portion-label">Porsiyon Fiyatları:</label>
+          <label class="portion-label">Porsiyon Tercihi:</label>
           <div class="portion-options-grid" id="modal-portion-options">
             <!-- Portions injected by JS -->
           </div>
         </div>
 
-        <button class="btn-modal-close-action" id="btn-modal-close-bottom">
-          Tamam
-        </button>
+        <!-- Quantity & Add to Order List -->
+        <div class="modal-actions-row">
+          <div class="quantity-controller">
+            <button class="qty-btn" id="btn-modal-qty-minus"><i class="fa-solid fa-minus"></i></button>
+            <span class="qty-display" id="modal-qty-val">1</span>
+            <button class="qty-btn" id="btn-modal-qty-plus"><i class="fa-solid fa-plus"></i></button>
+          </div>
+          <button id="btn-modal-add-cart" class="btn-green-action" style="flex: 1; margin-top: 0;">
+            <i class="fa-solid fa-plus"></i>
+            <span id="btn-modal-add-text">Listeye Ekle (350 ₺)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Masa Sipariş Listesi / Garsona Göster Bottom Sheet -->
+  <div id="cart-drawer" class="custom-modal-overlay">
+    <div class="cart-drawer-sheet">
+      <div class="drawer-header">
+        <div class="drawer-drag-pill"></div>
+        <div class="drawer-title-row">
+          <div class="d-flex align-center gap-2">
+            <i class="fa-solid fa-receipt text-green" style="font-size: 1.25rem;"></i>
+            <h3>Masa Sipariş Listesi</h3>
+          </div>
+          <button class="modal-close-btn" id="btn-close-cart-drawer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <p class="drawer-desc">Masada siparişlerinizi belirleyin, garson geldiğinde bu listeyi gösterin.</p>
+      </div>
+
+      <div class="drawer-body" id="cart-drawer-items-list">
+        <!-- List of cart items dynamically rendered -->
+      </div>
+
+      <div class="drawer-footer">
+        <div class="drawer-summary-row">
+          <span>Toplam Tutar</span>
+          <span class="drawer-grand-total" id="drawer-grand-total">0 ₺</span>
+        </div>
+        <div class="drawer-action-buttons">
+          <button id="btn-clear-cart" class="btn-secondary-cart">
+            <i class="fa-solid fa-trash-can"></i> Temizle
+          </button>
+          <button id="btn-show-waiter" class="btn-primary-cart">
+            <i class="fa-solid fa-bell-concierge"></i> Garsona Göster
+          </button>
+        </div>
       </div>
     </div>
   </div>
