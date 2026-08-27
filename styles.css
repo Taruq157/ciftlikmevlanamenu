@@ -1471,26 +1471,24 @@ body {
   transform: scale(1.05);
 }
 
-/* ==================== 9. MODERN ADİSYON KAĞIDI (DIGITAL RECEIPT SLIP) ==================== */
+/* ==================== 9. SADE MASA SİPARİŞ ADİSYONU (GARSON EKRANI) ==================== */
 .receipt-modal-container {
   width: 100%;
   max-width: 380px;
   margin: auto;
   position: relative;
-  animation: receiptSlideUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: receiptSlideUp 0.3s ease-out;
   padding: 10px 0 20px;
-  max-height: 92vh;
-  overflow-y: auto;
 }
 
 @keyframes receiptSlideUp {
-  from { transform: translateY(40px) scale(0.92); opacity: 0; }
+  from { transform: translateY(30px) scale(0.95); opacity: 0; }
   to { transform: translateY(0) scale(1); opacity: 1; }
 }
 
 .receipt-close-btn {
   position: absolute;
-  top: -6px;
+  top: -8px;
   right: 0px;
   background: rgba(0, 0, 0, 0.7);
   border: 1px solid var(--border-green);
@@ -1499,34 +1497,12 @@ body {
 
 .receipt-paper {
   background: #ffffff;
-  color: #1a1a1a;
-  border-radius: 12px;
-  padding: 24px 20px;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  color: #0f172a;
+  border-radius: 16px;
+  padding: 22px 18px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 0 2px var(--brand-green-vibrant);
   position: relative;
   font-family: var(--font-sans);
-}
-
-/* Zigzag Serrated Receipt Edges */
-.receipt-zigzag-top {
-  position: absolute;
-  top: -8px;
-  left: 0;
-  right: 0;
-  height: 8px;
-  background: radial-gradient(circle, transparent, transparent 50%, #ffffff 50%, #ffffff 100%);
-  background-size: 16px 16px;
-}
-
-.receipt-zigzag-bottom {
-  position: absolute;
-  bottom: -8px;
-  left: 0;
-  right: 0;
-  height: 8px;
-  background: radial-gradient(circle, transparent, transparent 50%, #ffffff 50%, #ffffff 100%);
-  background-size: 16px 16px;
-  transform: rotate(180deg);
 }
 
 .receipt-header {
@@ -1534,11 +1510,11 @@ body {
 }
 
 .receipt-brand-logo {
-  width: 52px;
-  height: 52px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   margin: 0 auto 6px;
-  border: 2px solid #00873d;
+  border: 2px solid var(--brand-green);
   padding: 2px;
   background: #fff;
 }
@@ -1551,236 +1527,126 @@ body {
 }
 
 .receipt-restaurant-name {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 900;
   color: #00873d;
   letter-spacing: 0.5px;
-  line-height: 1.1;
-  margin-bottom: 2px;
-}
-
-.receipt-subtitle {
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  color: #475569;
-  text-transform: uppercase;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 .receipt-badge-title {
   display: inline-block;
   background: #00873d;
   color: #ffffff;
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 900;
   letter-spacing: 1px;
-  padding: 3px 12px;
-  border-radius: 4px;
-  margin-bottom: 12px;
+  padding: 3px 14px;
+  border-radius: 20px;
+  margin-bottom: 4px;
 }
 
-.receipt-meta-info {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
-  padding: 6px 10px;
-  font-size: 0.78rem;
-  color: #334155;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.receipt-meta-row {
-  display: flex;
-  justify-content: space-between;
-}
-
-.receipt-meta-row strong {
-  font-weight: 800;
-  color: #0f172a;
+.receipt-subtitle {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 4px;
 }
 
 .receipt-divider {
   height: 2px;
-  background: #00873d;
-  margin: 12px 0 8px;
+  background: #e2e8f0;
+  margin: 12px 0 10px;
 }
 
-.receipt-divider-dotted {
-  border-bottom: 1.5px dashed #cbd5e1;
-  margin: 8px 0;
-}
-
-/* Receipt Table */
-.receipt-table-head {
-  display: grid;
-  grid-template-columns: 1fr 50px 75px;
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: #64748b;
-  letter-spacing: 0.5px;
-  padding: 2px 0;
-}
-
-.receipt-table-head .col-qty {
-  text-align: center;
-}
-
-.receipt-table-head .col-price {
-  text-align: right;
-}
-
+/* Clean Receipt Items List */
 .receipt-items-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   padding: 4px 0;
-  max-height: 220px;
+  max-height: 280px;
   overflow-y: auto;
 }
 
-.receipt-item-row {
-  display: grid;
-  grid-template-columns: 1fr 50px 75px;
+.receipt-item-row-clean {
+  display: flex;
   align-items: center;
-  font-size: 0.88rem;
-  color: #0f172a;
+  justify-content: space-between;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  gap: 10px;
 }
 
-.receipt-item-details strong {
+.receipt-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.receipt-qty-badge {
+  background: #00873d;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 900;
+  padding: 5px 9px;
+  border-radius: 8px;
+  min-width: 58px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.receipt-item-info strong {
   display: block;
+  font-size: 0.95rem;
   font-weight: 800;
-  font-size: 0.9rem;
+  color: #0f172a;
   line-height: 1.2;
 }
 
-.receipt-item-details span {
+.receipt-item-info span {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: #00873d;
-  background: #e8f5e9;
-  padding: 1px 5px;
-  border-radius: 4px;
-  margin-top: 2px;
+  margin-top: 1px;
 }
 
-.receipt-item-qty {
-  text-align: center;
+.receipt-item-price-clean {
+  font-size: 1rem;
   font-weight: 900;
-  font-size: 0.95rem;
-  color: #00873d;
-  background: #f1f5f9;
-  padding: 2px 0;
-  border-radius: 4px;
-}
-
-.receipt-item-price {
-  text-align: right;
-  font-weight: 900;
-  font-size: 0.95rem;
   color: #0f172a;
+  white-space: nowrap;
 }
 
 /* Totals Area */
 .receipt-totals-area {
-  padding: 4px 0;
-}
-
-.receipt-total-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.82rem;
-  color: #475569;
-  margin-bottom: 4px;
-}
-
-.receipt-total-row strong {
-  font-weight: 800;
-  color: #0f172a;
+  padding: 2px 0;
 }
 
 .receipt-grand-total-row {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  margin-top: 6px;
-  padding: 8px 10px;
+  align-items: center;
+  padding: 10px 14px;
   background: #00873d;
   color: #ffffff;
-  border-radius: 6px;
+  border-radius: 10px;
 }
 
 .receipt-grand-total-row span {
   font-weight: 900;
-  font-size: 0.95rem;
-  letter-spacing: 0.5px;
+  font-size: 1rem;
 }
 
 .receipt-grand-total-val {
-  font-size: 1.45rem !important;
+  font-size: 1.35rem !important;
   font-weight: 900 !important;
   color: #ffffff !important;
 }
 
-/* Footer Notes */
-.receipt-footer-notes {
-  text-align: center;
-  margin-top: 10px;
-}
-
-.receipt-prompt-text {
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: #00873d;
-  margin-bottom: 2px;
-}
-
-.receipt-blessing {
-  font-size: 0.74rem;
-  color: #64748b;
-  font-style: italic;
-  margin-bottom: 8px;
-}
-
-/* Simulated Barcode */
-.receipt-barcode {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-
-.barcode-lines {
-  width: 140px;
-  height: 24px;
-  background: repeating-linear-gradient(
-    90deg,
-    #0f172a,
-    #0f172a 2px,
-    transparent 2px,
-    transparent 4px,
-    #0f172a 4px,
-    #0f172a 7px,
-    transparent 7px,
-    transparent 9px,
-    #0f172a 9px,
-    #0f172a 10px,
-    transparent 10px,
-    transparent 13px
-  );
-}
-
-.receipt-barcode span {
-  font-size: 0.65rem;
-  letter-spacing: 2px;
-  font-weight: 700;
-  color: #64748b;
-  font-family: monospace;
-}
-
 .receipt-modal-actions {
-  margin-top: 14px;
+  margin-top: 12px;
 }

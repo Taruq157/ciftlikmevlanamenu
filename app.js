@@ -592,43 +592,35 @@ document.addEventListener("DOMContentLoaded", () => {
   const receiptModal = document.getElementById("receipt-modal");
   const btnCloseReceiptModal = document.getElementById("btn-close-receipt-modal");
   const btnDoneReceipt = document.getElementById("btn-done-receipt");
-  const receiptLiveTime = document.getElementById("receipt-live-time");
   const receiptItemsList = document.getElementById("receipt-items-list");
   const receiptTotalItemsCount = document.getElementById("receipt-total-items-count");
   const receiptGrandTotalVal = document.getElementById("receipt-grand-total-val");
 
-  // ==================== 4.1 MODERN ADİSYON KAĞIDI FONKSİYONLARI ====================
+  // ==================== 4.1 SADE MASA SİPARİŞ ADİSYONU (GARSON EKRANI) ====================
   function openReceiptModal() {
     if (state.cart.length === 0) {
-      showToast("Sipariş listeniz boş. Lütfen önce menüden ürün ekleyin.");
+      showToast("Sipariş listeniz boş. Lütfen önce menüden lezzet ekleyin.");
       return;
     }
 
-    // Live Date & Time formatting
-    const now = new Date();
-    const day = String(now.getDate()).padStart(2, '0');
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const year = now.getFullYear();
-    const hours = String(now.getHours()).padStart(2, '0');
-    const minutes = String(now.getMinutes()).padStart(2, '0');
-    receiptLiveTime.innerText = `${day}.${month}.${year} • ${hours}:${minutes}`;
-
-    // Render Items
+    // Render Clean Items List: [ Adet ] Ürün Adı & Porsiyon -> Fiyat
     receiptItemsList.innerHTML = state.cart.map(item => `
-      <div class="receipt-item-row">
-        <div class="receipt-item-details">
-          <strong>${item.name}</strong>
-          <span>${item.portionName}</span>
+      <div class="receipt-item-row-clean">
+        <div class="receipt-item-left">
+          <span class="receipt-qty-badge">${item.quantity} Adet</span>
+          <div class="receipt-item-info">
+            <strong>${item.name}</strong>
+            <span>${item.portionName}</span>
+          </div>
         </div>
-        <div class="receipt-item-qty">${item.quantity}x</div>
-        <div class="receipt-item-price">${item.price * item.quantity} ₺</div>
+        <div class="receipt-item-price-clean">${item.price * item.quantity} ₺</div>
       </div>
     `).join("");
 
     const totalCount = state.cart.reduce((sum, item) => sum + item.quantity, 0);
     const totalPrice = state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
-    receiptTotalItemsCount.innerText = `${state.cart.length} Kalem (${totalCount} Adet)`;
+    receiptTotalItemsCount.innerText = `Toplam ${totalCount} Adet Ürün`;
     receiptGrandTotalVal.innerText = `${totalPrice} ₺`;
 
     // Close cart drawer if open and open receipt modal
