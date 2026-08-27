@@ -511,6 +511,13 @@ document.addEventListener("DOMContentLoaded", () => {
       cartItemsSummary.innerText = `${totalCount} Adet lezzet seçildi`;
       cartTotalPrice.innerText = `${totalPrice} ₺`;
       drawerGrandTotal.innerText = `${totalPrice} ₺`;
+
+      // Trigger Micro-Bounce & Pop Animation
+      floatingCartBar.classList.remove("cart-bar-bounce");
+      cartTotalQty.classList.remove("badge-pop");
+      void floatingCartBar.offsetWidth; // Force reflow
+      floatingCartBar.classList.add("cart-bar-bounce");
+      cartTotalQty.classList.add("badge-pop");
     } else {
       floatingCartBar.style.display = "none";
       drawerGrandTotal.innerText = "0 ₺";
