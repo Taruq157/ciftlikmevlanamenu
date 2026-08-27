@@ -72,37 +72,56 @@
       </div>
     </header>
 
-    <!-- Sticky Navigation & Search Section -->
+    <!-- Sticky Search Bar -->
     <div class="sticky-nav-wrapper" id="sticky-nav">
-      <!-- Search Input -->
       <div class="search-box">
         <i class="fa-solid fa-magnifying-glass search-icon"></i>
-        <input type="text" id="menu-search-input" placeholder="Pide, lahmacun veya tatlı ara..." autocomplete="off">
+        <input type="text" id="menu-search-input" placeholder="Pide, tatlı veya içecek ara..." autocomplete="off">
         <button id="btn-clear-search" class="clear-search-btn" style="display: none;">
           <i class="fa-solid fa-xmark"></i>
         </button>
-      </div>
-
-      <!-- Categories Pills Bar -->
-      <div class="categories-scroll" id="categories-bar">
-        <!-- Rendered dynamically by JS -->
       </div>
     </div>
 
     <!-- Active Filter Info (When Searching) -->
     <div id="search-results-info" class="search-results-info" style="display: none;">
       <span id="search-results-text">Arama sonuçları</span>
-      <button id="btn-reset-filter" class="btn-reset-filter">Filtreyi Temizle</button>
+      <button id="btn-reset-filter" class="btn-reset-filter">Kategorilere Dön</button>
     </div>
 
-    <!-- Main Menu Items List -->
-    <main class="menu-content-section" id="menu-content">
-      <!-- Dynamic Category Sections and Menu Cards generated here -->
-      <div class="menu-loading">
-        <div class="spinner"></div>
-        <p>Lezzetler yükleniyor...</p>
+    <!-- View 1: Main Category Selection Screen (İlk Açılış Ekranı) -->
+    <section class="category-selection-section" id="category-selection-view">
+      <div class="category-selection-intro">
+        <h2 class="section-heading">Menü Kategorileri</h2>
+        <p class="section-desc">Lütfen incelemek istediğiniz lezzet kategorisini seçin</p>
       </div>
-    </main>
+      <div class="main-category-cards-grid" id="main-category-cards-grid">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- View 2: Products List Screen (Seçilen Kategori Ürünleri) -->
+    <section class="products-view-section" id="products-view" style="display: none;">
+      <!-- Category Header with Back Button -->
+      <div class="category-view-header">
+        <button id="btn-back-to-categories" class="btn-back-categories">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Kategorilere Dön</span>
+        </button>
+        <div class="current-category-info">
+          <h2 id="current-category-title" class="current-category-title">Ana Yemekler</h2>
+          <span id="current-category-badge" class="current-category-badge">8 Çeşit</span>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="menu-content-section" id="menu-content">
+        <div class="menu-loading">
+          <div class="spinner"></div>
+          <p>Lezzetler yükleniyor...</p>
+        </div>
+      </div>
+    </section>
 
     <!-- Footer Information -->
     <footer class="restaurant-footer">

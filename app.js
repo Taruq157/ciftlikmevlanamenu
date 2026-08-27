@@ -1,9 +1,9 @@
-// Çiftlik Mevlana Pide & Lahmacun Elektronik QR Menü - Masa Sipariş Listesi Mantığı
+// Çiftlik Mevlana Pide & Lahmacun Elektronik QR Menü - Kategori Seçim & Sipariş Mantığı
 
 document.addEventListener("DOMContentLoaded", () => {
   // App State
   const state = {
-    activeCategory: "all",
+    selectedCategory: null, // null = Kategori Seçim Ekranı, string = Seçilen Kategori ID'si
     searchQuery: "",
     selectedPortions: {}, // itemId -> portion index (0 or 1)
     cart: [], // { id, name, portionName, price, quantity, image }
@@ -12,16 +12,23 @@ document.addEventListener("DOMContentLoaded", () => {
     currentModalQty: 1
   };
 
-  // DOM Elements
-  const categoriesBar = document.getElementById("categories-bar");
+  // DOM Elements - Views
+  const categorySelectionView = document.getElementById("category-selection-view");
+  const mainCategoryCardsGrid = document.getElementById("main-category-cards-grid");
+  const productsView = document.getElementById("products-view");
+  const btnBackToCategories = document.getElementById("btn-back-to-categories");
+  const currentCategoryTitle = document.getElementById("current-category-title");
+  const currentCategoryBadge = document.getElementById("current-category-badge");
   const menuContent = document.getElementById("menu-content");
+
+  // DOM Elements - Search
   const searchInput = document.getElementById("menu-search-input");
   const clearSearchBtn = document.getElementById("btn-clear-search");
   const searchResultsInfo = document.getElementById("search-results-info");
   const searchResultsText = document.getElementById("search-results-text");
   const btnResetFilter = document.getElementById("btn-reset-filter");
 
-  // Floating Cart & Drawer Elements
+  // DOM Elements - Floating Cart & Drawer
   const floatingCartBar = document.getElementById("floating-cart-bar");
   const cartBarTrigger = document.getElementById("cart-bar-trigger");
   const cartTotalQty = document.getElementById("cart-total-qty");
@@ -72,90 +79,110 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // ==================== 1. RENDER CATEGORIES ====================
-  function renderCategories() {
-    categoriesBar.innerHTML = "";
-    MENU_DATA.categories.forEach(cat => {
-      const btn = document.createElement("button");
-      btn.className = `category-tab ${state.activeCategory === cat.id ? "active" : ""}`;
-      btn.dataset.category = cat.id;
-      btn.innerHTML = `<span>${cat.icon}</span> <span>${cat.name}</span>`;
-      btn.addEventListener("click", () => {
-        state.activeCategory = cat.id;
-        state.searchQuery = "";
-        searchInput.value = "";
-        clearSearchBtn.style.display = "none";
-        renderCategories();
-        renderMenuItems();
+  // ==================== 1. RENDER MAIN CATEGORY SELECTION CARDS ====================
+  function renderCategorySelectionScreen() {
+    mainCategoryCardsGrid.innerHTML = "";
+    
+    MENU_DATA.mainCategories.forEach(cat => {
+      const card = document.createElement("div");
+      card.className = "main-category-card";
+      card.dataset.categoryId = cat.id;
+      card.innerHTML = `
+        <img src="${cat.image}" alt="${cat.name}" class="category-card-bg-img" loading="lazy">
+        <div class="category-card-overlay"></div>
+        <div class="category-card-content">
+          <div class="category-card-left">
+            <div class="category-card-icon-box">${cat.icon}</div>
+            <div class="category-card-texts">
+              <h3>${cat.name}</h3>
+              <p>${cat.subtitle}</p>
+            </div>
+          </div>
+          <div class="category-card-arrow-badge">
+            <span class="category-badge-pill">${cat.badge}</span>
+            <div class="category-arrow-circle"><i class="fa-solid fa-chevron-right"></i></div>
+          </div>
+        </div>
+      `;
+
+      card.addEventListener("click", () => {
+        selectCategory(cat.id);
       });
-      categoriesBar.appendChild(btn);
+
+      mainCategoryCardsGrid.appendChild(card);
     });
   }
 
-  // ==================== 2. RENDER MENU ITEMS ====================
-  function renderMenuItems() {
-    let filteredItems = MENU_DATA.items;
+  // Open Category & Show Products View
+  function selectCategory(categoryId) {
+    state.selectedCategory = categoryId;
+    const cat = MENU_DATA.mainCategories.find(c => c.id === categoryId);
 
-    // Search filtering
+    if (cat) {
+      currentCategoryTitle.innerHTML = `${cat.icon} ${cat.name}`;
+      currentCategoryBadge.innerText = cat.itemCount;
+    }
+
+    categorySelectionView.style.display = "none";
+    productsView.style.display = "block";
+    searchResultsInfo.style.display = "none";
+
+    renderCategoryProducts();
+    window.scrollTo({ top: productsView.offsetTop - 70, behavior: "smooth" });
+  }
+
+  // Back to Main Categories
+  function backToCategories() {
+    state.selectedCategory = null;
+    state.searchQuery = "";
+    searchInput.value = "";
+    clearSearchBtn.style.display = "none";
+    searchResultsInfo.style.display = "none";
+
+    productsView.style.display = "none";
+    categorySelectionView.style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  btnBackToCategories.addEventListener("click", backToCategories);
+  btnResetFilter.addEventListener("click", backToCategories);
+
+  // ==================== 2. RENDER PRODUCTS ====================
+  function renderCategoryProducts() {
+    let itemsToRender = [];
+
     if (state.searchQuery.trim() !== "") {
       const query = state.searchQuery.toLowerCase().trim();
-      filteredItems = filteredItems.filter(item => 
+      itemsToRender = MENU_DATA.items.filter(item => 
         item.name.toLowerCase().includes(query) || 
         item.description.toLowerCase().includes(query)
       );
 
+      currentCategoryTitle.innerText = "Arama Sonuçları";
+      currentCategoryBadge.innerText = `${itemsToRender.length} Ürün`;
       searchResultsInfo.style.display = "flex";
-      searchResultsText.innerText = `"${state.searchQuery}" için ${filteredItems.length} lezzet bulundu`;
+      searchResultsText.innerText = `"${state.searchQuery}" araması için ${itemsToRender.length} lezzet bulundu`;
     } else {
-      searchResultsInfo.style.display = "none";
-      // Category filtering
-      if (state.activeCategory !== "all") {
-        filteredItems = filteredItems.filter(item => item.categoryId === state.activeCategory);
-      }
+      itemsToRender = MENU_DATA.items.filter(item => item.categoryId === state.selectedCategory);
     }
 
-    if (filteredItems.length === 0) {
+    if (itemsToRender.length === 0) {
       menuContent.innerHTML = `
         <div class="menu-empty-state">
           <i class="fa-solid fa-magnifying-glass" style="font-size: 2.5rem; color: var(--brand-green-vibrant); margin-bottom: 1rem;"></i>
           <h3>Aradığınız Lezzet Bulunamadı</h3>
-          <p class="text-muted">Lütfen farklı bir arama terimi deneyin veya tüm menüyü inceleyin.</p>
-          <button class="btn-green-action mt-3" style="max-width: 200px; margin: 1rem auto;" onclick="document.getElementById('btn-reset-filter').click()">Tüm Menüyü Göster</button>
+          <p class="text-muted">Lütfen farklı bir arama terimi deneyin veya kategorilere dönün.</p>
+          <button class="btn-green-action mt-3" style="max-width: 200px; margin: 1rem auto;" onclick="document.getElementById('btn-back-to-categories').click()">Kategorilere Dön</button>
         </div>
       `;
       return;
     }
 
-    // Group items by category if showing all and no search query
-    if (state.activeCategory === "all" && !state.searchQuery) {
-      let html = "";
-      const categoriesWithItems = MENU_DATA.categories.filter(c => c.id !== "all");
-
-      categoriesWithItems.forEach(cat => {
-        const catItems = filteredItems.filter(item => item.categoryId === cat.id);
-        if (catItems.length > 0) {
-          html += `
-            <div class="category-block" id="cat-section-${cat.id}">
-              <div class="category-block-header">
-                <span style="font-size: 1.3rem;">${cat.icon}</span>
-                <h2 class="category-block-title">${cat.name}</h2>
-                <span class="category-block-count">${catItems.length} ürün</span>
-              </div>
-              <div class="menu-items-grid">
-                ${catItems.map(item => generateItemCardHtml(item)).join("")}
-              </div>
-            </div>
-          `;
-        }
-      });
-      menuContent.innerHTML = html;
-    } else {
-      menuContent.innerHTML = `
-        <div class="menu-items-grid">
-          ${filteredItems.map(item => generateItemCardHtml(item)).join("")}
-        </div>
-      `;
-    }
+    menuContent.innerHTML = `
+      <div class="menu-items-grid">
+        ${itemsToRender.map(item => generateItemCardHtml(item)).join("")}
+      </div>
+    `;
 
     attachCardEventListeners();
   }
@@ -349,7 +376,9 @@ document.addEventListener("DOMContentLoaded", () => {
     addToCart(item, portionName, singlePrice, state.currentModalQty);
     showToast(`"${item.name}" (${portionName}) sipariş listesine eklendi`);
     productModal.classList.remove("active");
-    renderMenuItems();
+    if (state.selectedCategory) {
+      renderCategoryProducts();
+    }
   });
 
   btnCloseProductModal.addEventListener("click", () => {
@@ -456,27 +485,33 @@ document.addEventListener("DOMContentLoaded", () => {
     alert("Sipariş listeniz hazır!\n\nGarsonumuz masanıza geldiğinde bu ekranı göstererek siparişinizi saniyeler içinde verebilirsiniz.\n\nAfiyet olsun!");
   });
 
-  // ==================== 5. SEARCH & FILTERS ====================
+  // ==================== 5. SEARCH LOGIC ====================
   searchInput.addEventListener("input", (e) => {
     state.searchQuery = e.target.value;
     clearSearchBtn.style.display = state.searchQuery ? "block" : "none";
-    renderMenuItems();
+
+    if (state.searchQuery.trim() !== "") {
+      categorySelectionView.style.display = "none";
+      productsView.style.display = "block";
+      renderCategoryProducts();
+    } else {
+      if (state.selectedCategory) {
+        renderCategoryProducts();
+      } else {
+        backToCategories();
+      }
+    }
   });
 
   clearSearchBtn.addEventListener("click", () => {
     state.searchQuery = "";
     searchInput.value = "";
     clearSearchBtn.style.display = "none";
-    renderMenuItems();
-  });
-
-  btnResetFilter.addEventListener("click", () => {
-    state.searchQuery = "";
-    state.activeCategory = "all";
-    searchInput.value = "";
-    clearSearchBtn.style.display = "none";
-    renderCategories();
-    renderMenuItems();
+    if (state.selectedCategory) {
+      renderCategoryProducts();
+    } else {
+      backToCategories();
+    }
   });
 
   // ==================== 6. DIALOGS & MODALS ====================
@@ -547,7 +582,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 2800);
   }
 
-  // Initial Run
-  renderCategories();
-  renderMenuItems();
+  // Initial Run - Start with Category Selection Screen
+  renderCategorySelectionScreen();
 });

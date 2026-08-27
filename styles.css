@@ -266,7 +266,7 @@ body {
   border-color: var(--brand-green-light);
 }
 
-/* ==================== 2. STICKY NAV & SEARCH ==================== */
+/* ==================== 2. STICKY SEARCH ==================== */
 .sticky-nav-wrapper {
   position: sticky;
   top: 0;
@@ -275,7 +275,7 @@ body {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-green);
-  padding: 0.75rem 1rem 0.5rem;
+  padding: 0.75rem 1rem;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
 }
 
@@ -286,9 +286,8 @@ body {
   background: rgba(7, 14, 10, 0.9);
   border: 1px solid var(--border-green);
   border-radius: var(--radius-md);
-  padding: 0.3rem 0.75rem;
+  padding: 0.35rem 0.75rem;
   transition: var(--transition);
-  margin-bottom: 0.65rem;
 }
 
 .search-box:focus-within {
@@ -331,49 +330,6 @@ body {
   color: #fff;
 }
 
-/* Categories Scroll Bar */
-.categories-scroll {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-  scrollbar-width: none;
-}
-
-.categories-scroll::-webkit-scrollbar {
-  display: none;
-}
-
-.category-tab {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 16px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-light);
-  border-radius: 20px;
-  color: var(--color-text-sub);
-  font-size: 0.84rem;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: var(--transition);
-  flex-shrink: 0;
-}
-
-.category-tab:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
-}
-
-.category-tab.active {
-  background: var(--brand-green);
-  color: #ffffff;
-  font-weight: 800;
-  border-color: var(--brand-green-light);
-  box-shadow: 0 4px 14px var(--brand-green-glow);
-}
-
 .search-results-info {
   display: flex;
   justify-content: space-between;
@@ -391,6 +347,210 @@ body {
   font-weight: 700;
   cursor: pointer;
   text-decoration: underline;
+}
+
+/* ==================== 2.1 MAIN CATEGORY SELECTION CARDS ==================== */
+.category-selection-section {
+  padding: 1.5rem 1rem 2rem;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.category-selection-intro {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.section-heading {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.section-desc {
+  font-size: 0.84rem;
+  color: var(--color-text-sub);
+}
+
+.main-category-cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.main-category-card {
+  position: relative;
+  height: 130px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--border-green);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  background-color: var(--bg-surface);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.main-category-card:hover, .main-category-card:active {
+  transform: translateY(-3px) scale(1.01);
+  border-color: var(--brand-green-vibrant);
+  box-shadow: 0 10px 25px rgba(0, 135, 61, 0.35);
+}
+
+.category-card-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.main-category-card:hover .category-card-bg-img {
+  transform: scale(1.08);
+}
+
+.category-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(6, 17, 12, 0.94) 0%, rgba(10, 28, 20, 0.85) 55%, rgba(0, 0, 0, 0.35) 100%);
+  z-index: 1;
+}
+
+.category-card-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.category-card-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.category-card-icon-box {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  border-radius: 12px;
+  background: rgba(0, 135, 61, 0.35);
+  border: 1px solid var(--brand-green-vibrant);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.category-card-texts h3 {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.category-card-texts p {
+  font-size: 0.78rem;
+  color: var(--color-text-sub);
+  line-height: 1.2;
+}
+
+.category-card-arrow-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.category-badge-pill {
+  background: var(--brand-green);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.category-arrow-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--border-green);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  transition: var(--transition);
+}
+
+.main-category-card:hover .category-arrow-circle {
+  background: var(--brand-green);
+  transform: translateX(3px);
+}
+
+/* ==================== 2.2 CATEGORY VIEW HEADER (BACK BUTTON) ==================== */
+.category-view-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1rem 0.5rem;
+  border-bottom: 1px solid var(--border-green);
+  background: rgba(10, 22, 16, 0.7);
+}
+
+.btn-back-categories {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-green);
+  color: #ffffff;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.btn-back-categories:hover, .btn-back-categories:active {
+  background: var(--brand-green);
+  border-color: var(--brand-green-light);
+}
+
+.current-category-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.current-category-title {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.current-category-badge {
+  background: rgba(0, 135, 61, 0.3);
+  border: 1px solid var(--brand-green-vibrant);
+  color: #a7f3d0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 10px;
 }
 
 /* ==================== 3. MENU CONTENT & CARDS ==================== */

@@ -13,18 +13,41 @@ const MENU_DATA = {
     workingHours: "10:00 - 20:00",
     logoImage: "assets/images/logo.jpg"
   },
-  categories: [
-    { id: "all", name: "Tüm Menü", icon: "✨" },
-    { id: "pideler", name: "Pideler", icon: "🥖" },
-    { id: "lahmacun", name: "Lahmacun", icon: "🌯" },
-    { id: "tatlilar", name: "Tatlılar", icon: "🍮" },
-    { id: "icecekler", name: "İçecekler", icon: "🥤" }
+  mainCategories: [
+    {
+      id: "ana-yemekler",
+      name: "Ana Yemekler",
+      subtitle: "Taş Fırın Pideleri & Çıtır Lahmacun",
+      image: "assets/images/pide.jpg",
+      icon: "🥖",
+      itemCount: "8 Çeşit Lezzet",
+      badge: "🔥 Taş Fırından"
+    },
+    {
+      id: "tatlilar",
+      name: "Tatlılar",
+      subtitle: "Künefe, Fırın Sütlaç, Kadayıf & Baklava",
+      image: "assets/images/dessert.jpg",
+      icon: "🍮",
+      itemCount: "4 Çeşit Tatlı",
+      badge: "✨ Hepsi 150 ₺"
+    },
+    {
+      id: "icecekler",
+      name: "İçecekler",
+      subtitle: "Yayık Ayran, Soğuk Meşrubatlar & Aile Boyu",
+      image: "assets/images/drinks.jpg",
+      icon: "🥤",
+      itemCount: "11 Çeşit İçecek",
+      badge: "🧊 Soğuk & Ferah"
+    }
   ],
   items: [
-    // PIDELER
+    // ANA YEMEKLER (PİDELER & LAHMACUN)
     {
       id: "mevlana-pide",
-      categoryId: "pideler",
+      categoryId: "ana-yemekler",
+      subCategory: "Pideler",
       name: "Mevlana Pide",
       description: "Geleneksel Konya usulü zırh kıyması, özel eriyen kaşar peyniri, tereyağı ve fırınlanmış biber ile taş fırında pişirilir.",
       image: "assets/images/pide.jpg",
@@ -38,7 +61,8 @@ const MENU_DATA = {
     },
     {
       id: "sade-etli-pide",
-      categoryId: "pideler",
+      categoryId: "ana-yemekler",
+      subCategory: "Pideler",
       name: "Sade Etli Pide",
       description: "Özel marine edilmiş taze dana eti, domates, biber ve baharatların taş fırında buluştuğu eşsiz Konya etli ekmek lezzeti.",
       image: "assets/images/pide.jpg",
@@ -52,7 +76,8 @@ const MENU_DATA = {
     },
     {
       id: "kasarli-pide",
-      categoryId: "pideler",
+      categoryId: "ana-yemekler",
+      subCategory: "Pideler",
       name: "Kaşarlı Pide",
       description: "Bol bol uzayan taze kaşar peyniri ve doğal tereyağı ile taş fırından sıcak sıcak servis edilir.",
       image: "assets/images/pide.jpg",
@@ -66,7 +91,8 @@ const MENU_DATA = {
     },
     {
       id: "kasar-sucuk-pide",
-      categoryId: "pideler",
+      categoryId: "ana-yemekler",
+      subCategory: "Pideler",
       name: "Kaşar - Sucuk Pide",
       description: "Hakiki fermente kasap sucuğu ve nefis eriyen kaşar peynirinin harika uyumu.",
       image: "assets/images/pide.jpg",
@@ -80,7 +106,8 @@ const MENU_DATA = {
     },
     {
       id: "kavurmali-kasarli-pide",
-      categoryId: "pideler",
+      categoryId: "ana-yemekler",
+      subCategory: "Pideler",
       name: "Kavurmalı - Kaşarlı Pide",
       description: "Özel pişirilmiş lokum gibi dana kavurma ve kaliteli kaşar peyniri ile taş fırında pişen gurme lezzet.",
       image: "assets/images/pide.jpg",
@@ -94,7 +121,8 @@ const MENU_DATA = {
     },
     {
       id: "uclu-karisik-pide",
-      categoryId: "pideler",
+      categoryId: "ana-yemekler",
+      subCategory: "Pideler",
       name: "3'lü Karışık Pide",
       description: "Kıyma, sucuk ve kaşarın dengeli lezzetiyle hazırlanan zengin içerikli nefis pide.",
       image: "assets/images/pide.jpg",
@@ -108,7 +136,8 @@ const MENU_DATA = {
     },
     {
       id: "full-karisik-pide",
-      categoryId: "pideler",
+      categoryId: "ana-yemekler",
+      subCategory: "Pideler",
       name: "Full Karışık Pide",
       description: "Kavurma, kıyma, sucuk ve bol kaşarın harmanlandığı şefin en zengin ziyafet pidesi.",
       image: "assets/images/pide.jpg",
@@ -120,11 +149,10 @@ const MENU_DATA = {
       ],
       defaultPrice: 400
     },
-
-    // LAHMACUN
     {
       id: "lahmacun",
-      categoryId: "lahmacun",
+      categoryId: "ana-yemekler",
+      subCategory: "Lahmacun",
       name: "Taş Fırın Lahmacun",
       description: "İncecik çıtır çıtır açılan hamur, özel zırh kıyması, taze sebzeler ve baharatlar. Yanında bol yeşillik ve taze limon ile servis edilir.",
       image: "assets/images/lahmacun.jpg",
