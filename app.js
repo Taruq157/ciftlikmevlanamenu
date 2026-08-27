@@ -1,4 +1,4 @@
-// Çiftlik Mevlana Pide & Lahmacun Elektronik QR Menü - Kategori Seçim & Sipariş Mantığı
+// Çiftlik Mevlana Pide & Lahmacun Elektronik QR Menü - Dinamik Kart Stepper & Sipariş Mantığı
 
 document.addEventListener("DOMContentLoaded", () => {
   // App State
@@ -78,6 +78,28 @@ document.addEventListener("DOMContentLoaded", () => {
       state.selectedPortions[item.id] = 0; // Default to 1 Porsiyon
     }
   });
+
+  // ==================== HELPER FUNCTIONS FOR CART & PORTIONS ====================
+  function getActivePortionName(item) {
+    if (item.hasPortions) {
+      const pIdx = state.selectedPortions[item.id] || 0;
+      return item.portions[pIdx].name;
+    }
+    return item.unit || "Porsiyon";
+  }
+
+  function getActivePrice(item) {
+    if (item.hasPortions) {
+      const pIdx = state.selectedPortions[item.id] || 0;
+      return item.portions[pIdx].price;
+    }
+    return item.price;
+  }
+
+  function getItemCartQty(itemId, portionName) {
+    const found = state.cart.find(c => c.id === itemId && c.portionName === portionName);
+    return found ? found.quantity : 0;
+  }
 
   // ==================== 1. RENDER MAIN CATEGORY SELECTION CARDS ====================
   function renderCategorySelectionScreen() {
@@ -191,6 +213,8 @@ document.addEventListener("DOMContentLoaded", () => {
   function generateItemCardHtml(item) {
     let priceDisplay = "";
     let portionSelectorHtml = "";
+    const activePortionName = getActivePortionName(item);
+    const currentQty = getItemCartQty(item.id, activePortionName);
 
     if (item.hasPortions) {
       const selectedIdx = state.selectedPortions[item.id] || 0;
@@ -228,22 +252,104 @@ document.addEventListener("DOMContentLoaded", () => {
 
           <div class="card-bottom-row">
             <div class="card-price-box">
-              <span class="price-unit-tag">${item.hasPortions ? item.portions[state.selectedPortions[item.id] || 0].name : (item.unit || "Porsiyon")}</span>
+              <span class="price-unit-tag">${activePortionName}</span>
               <span class="card-price-val" id="price-display-${item.id}">${priceDisplay}</span>
             </div>
-            <button class="btn-quick-add" data-item-id="${item.id}" title="Sipariş Listesine Ekle">
-              <i class="fa-solid fa-plus"></i>
-              <span>Ekle</span>
-            </button>
+            
+            <div class="card-action-container" id="card-action-${item.id}">
+              ${generateActionContentHtml(item.id, currentQty)}
+            </div>
           </div>
         </div>
       </div>
     `;
   }
 
-  // Card Event Listeners
+  // Helper: Generates either the '+ Ekle' button or the '[-] [qty] [+]' Stepper
+  function generateActionContentHtml(itemId, qty) {
+    if (qty > 0) {
+      return `
+        <div class="card-stepper-control" onclick="event.stopPropagation();">
+          <button class="card-stepper-btn btn-card-minus" data-item-id="${itemId}" title="Azalt">
+            <i class="fa-solid fa-minus"></i>
+          </button>
+          <span class="card-stepper-qty">${qty}</span>
+          <button class="card-stepper-btn btn-card-plus" data-item-id="${itemId}" title="Artır">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      `;
+    } else {
+      return `
+        <button class="btn-quick-add" data-item-id="${itemId}" title="Sipariş Listesine Ekle">
+          <i class="fa-solid fa-plus"></i>
+          <span>Ekle</span>
+        </button>
+      `;
+    }
+  }
+
+  // Updates the action container for a specific card based on current portion & cart state
+  function updateCardActionUI(itemId) {
+    const actionContainer = document.getElementById(`card-action-${itemId}`);
+    if (!actionContainer) return;
+
+    const item = MENU_DATA.items.find(i => i.id === itemId);
+    if (!item) return;
+
+    const activePortion = getActivePortionName(item);
+    const qty = getItemCartQty(itemId, activePortion);
+
+    actionContainer.innerHTML = generateActionContentHtml(itemId, qty);
+    attachActionListenersForCard(itemId);
+  }
+
+  // Attach event listeners to in-card action buttons (+ Ekle, +, -)
+  function attachActionListenersForCard(itemId) {
+    const actionContainer = document.getElementById(`card-action-${itemId}`);
+    if (!actionContainer) return;
+
+    const item = MENU_DATA.items.find(i => i.id === itemId);
+    if (!item) return;
+
+    // + Ekle button
+    const btnAdd = actionContainer.querySelector(".btn-quick-add");
+    if (btnAdd) {
+      btnAdd.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const portionName = getActivePortionName(item);
+        const price = getActivePrice(item);
+        modifyCartItem(item, portionName, price, 1);
+        showToast(`"${item.name}" (${portionName}) sipariş listesine eklendi`);
+      });
+    }
+
+    // Plus (+) button
+    const btnPlus = actionContainer.querySelector(".btn-card-plus");
+    if (btnPlus) {
+      btnPlus.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const portionName = getActivePortionName(item);
+        const price = getActivePrice(item);
+        modifyCartItem(item, portionName, price, 1);
+      });
+    }
+
+    // Minus (-) button
+    const btnMinus = actionContainer.querySelector(".btn-card-minus");
+    if (btnMinus) {
+      btnMinus.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const portionName = getActivePortionName(item);
+        const price = getActivePrice(item);
+        modifyCartItem(item, portionName, price, -1);
+      });
+    }
+  }
+
+  // Attach all card event listeners
   function attachCardEventListeners() {
-    // Portion toggle buttons
+    // Portion toggle buttons (1 Porsiyon vs 1.5 Porsiyon)
     document.querySelectorAll(".portion-toggle-btn").forEach(btn => {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -251,44 +357,32 @@ document.addEventListener("DOMContentLoaded", () => {
         const portionIdx = parseInt(btn.dataset.portionIdx, 10);
         state.selectedPortions[itemId] = portionIdx;
 
-        // Update UI
         const item = MENU_DATA.items.find(i => i.id === itemId);
         if (item) {
+          // Update toggle active classes
           const parent = btn.closest(".portion-switch-container");
           parent.querySelectorAll(".portion-toggle-btn").forEach((b, idx) => {
             b.classList.toggle("active", idx === portionIdx);
           });
+
+          // Update card price & unit label
           const card = btn.closest(".menu-card");
           const priceSpan = card.querySelector(`#price-display-${itemId}`);
           const unitSpan = card.querySelector(".price-unit-tag");
-          if (priceSpan) priceSpan.innerText = `${item.portions[portionIdx].price} ₺`;
-          if (unitSpan) unitSpan.innerText = item.portions[portionIdx].name;
+          const newPortion = item.portions[portionIdx];
+
+          if (priceSpan) priceSpan.innerText = `${newPortion.price} ₺`;
+          if (unitSpan) unitSpan.innerText = newPortion.name;
+
+          // Seamlessly update action button: switches to '+ Ekle' if 0, or stepper if already in cart!
+          updateCardActionUI(itemId);
         }
       });
     });
 
-    // Quick Add Button (+ Ekle)
-    document.querySelectorAll(".btn-quick-add").forEach(btn => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const itemId = btn.dataset.itemId;
-        const item = MENU_DATA.items.find(i => i.id === itemId);
-        if (!item) return;
-
-        let portionName = "";
-        let price = 0;
-        if (item.hasPortions) {
-          const pIdx = state.selectedPortions[item.id] || 0;
-          portionName = item.portions[pIdx].name;
-          price = item.portions[pIdx].price;
-        } else {
-          portionName = item.unit || "Porsiyon";
-          price = item.price;
-        }
-
-        addToCart(item, portionName, price, 1);
-        showToast(`"${item.name}" (${portionName}) sipariş listesine eklendi`);
-      });
+    // Attach action listeners for each card
+    MENU_DATA.items.forEach(item => {
+      attachActionListenersForCard(item.id);
     });
   }
 
@@ -331,6 +425,7 @@ document.addEventListener("DOMContentLoaded", () => {
             c.classList.toggle("selected", i === idx);
           });
           updateModalPriceDisplay();
+          updateCardActionUI(item.id);
         });
       });
     } else {
@@ -373,12 +468,9 @@ document.addEventListener("DOMContentLoaded", () => {
     let portionName = item.hasPortions ? item.portions[state.currentModalPortionIdx].name : (item.unit || "Porsiyon");
     let singlePrice = item.hasPortions ? item.portions[state.currentModalPortionIdx].price : item.price;
 
-    addToCart(item, portionName, singlePrice, state.currentModalQty);
+    modifyCartItem(item, portionName, singlePrice, state.currentModalQty);
     showToast(`"${item.name}" (${portionName}) sipariş listesine eklendi`);
     productModal.classList.remove("active");
-    if (state.selectedCategory) {
-      renderCategoryProducts();
-    }
   });
 
   btnCloseProductModal.addEventListener("click", () => {
@@ -386,21 +478,27 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ==================== 4. CART & MASA SİPARİŞ SİSTEMİ ====================
-  function addToCart(item, portionName, price, quantity) {
+  function modifyCartItem(item, portionName, price, delta) {
     const existing = state.cart.find(c => c.id === item.id && c.portionName === portionName);
     if (existing) {
-      existing.quantity += quantity;
-    } else {
+      existing.quantity += delta;
+      if (existing.quantity <= 0) {
+        const index = state.cart.indexOf(existing);
+        state.cart.splice(index, 1);
+      }
+    } else if (delta > 0) {
       state.cart.push({
         id: item.id,
         name: item.name,
         portionName: portionName,
         price: price,
-        quantity: quantity,
+        quantity: delta,
         image: item.image
       });
     }
+
     updateCartUI();
+    updateCardActionUI(item.id);
   }
 
   function updateCartUI() {
@@ -457,11 +555,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.changeCartQty = function(index, delta) {
     if (!state.cart[index]) return;
-    state.cart[index].quantity += delta;
-    if (state.cart[index].quantity <= 0) {
+    const cartItem = state.cart[index];
+    const item = MENU_DATA.items.find(i => i.id === cartItem.id);
+
+    cartItem.quantity += delta;
+    if (cartItem.quantity <= 0) {
       state.cart.splice(index, 1);
     }
+
     updateCartUI();
+    if (item) {
+      updateCardActionUI(item.id);
+    }
   };
 
   cartBarTrigger.addEventListener("click", () => {
@@ -474,9 +579,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   btnClearCart.addEventListener("click", () => {
     if (confirm("Sipariş listenizdeki tüm ürünleri temizlemek istiyor musunuz?")) {
+      const affectedItemIds = state.cart.map(c => c.id);
       state.cart = [];
       updateCartUI();
       cartDrawer.classList.remove("active");
+      affectedItemIds.forEach(id => updateCardActionUI(id));
       showToast("Sipariş listesi temizlendi");
     }
   });
